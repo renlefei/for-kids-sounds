@@ -7,7 +7,8 @@
     volume: 0.85,
     playing: false,
     endsAt: 0,
-    activeAudios: new Set(),
+    ambientAudio: null,
+    burstAudios: new Set(),
     scheduleTimer: null,
     tickTimer: null,
     wakeLock: null,
@@ -27,9 +28,8 @@
     return min + Math.random() * (max - min);
   }
 
-  function pickClip(soundType) {
-    const clips = soundType.clips;
-    return clips[Math.floor(Math.random() * clips.length)];
+  function pickRandom(list) {
+    return list[Math.floor(Math.random() * list.length)];
   }
 
   function formatRemaining(ms) {
@@ -41,6 +41,25 @@
 
   function setStatus(text) {
     elements.status.textContent = text;
+  }
+
+  function ambientVolume() {
+    const soundType = getSoundType();
+    return state.volume * (soundType.ambientGain ?? 0.75);
+  }
+
+  function burstVolume() {
+    const soundType = getSoundType();
+    return Math.min(1, state.volume * (soundType.burstGain ?? 1));
+  }
+
+  function applyVolumes() {
+    if (state.ambientAudio) {
+      state.ambientAudio.volume = ambientVolume();
+    }
+    state.burstAudios.forEach((audio) => {
+      audio.volume = burstVolume();
+    });
   }
 
   function updateUi() {
@@ -74,13 +93,28 @@
     }
   }
 
-  function stopAllAudio() {
-    state.activeAudios.forEach((audio) => {
+  function stopAmbient() {
+    if (!state.ambientAudio) {
+      return;
+    }
+    state.ambientAudio.onended = null;
+    state.ambientAudio.pause();
+    state.ambientAudio.src = "";
+    state.ambientAudio = null;
+  }
+
+  function stopBursts() {
+    state.burstAudios.forEach((audio) => {
       audio.onended = null;
       audio.pause();
       audio.src = "";
     });
-    state.activeAudios.clear();
+    state.burstAudios.clear();
+  }
+
+  function stopAllAudio() {
+    stopAmbient();
+    stopBursts();
   }
 
   function clearTimers() {
@@ -98,12 +132,9 @@
     try {
       if ("wakeLock" in navigator) {
         state.wakeLock = await navigator.wakeLock.request("screen");
-        state.wakeLock.addEventListener("release", () => {
-          // no-op; may reacquire on visibility change while playing
-        });
       }
     } catch (_error) {
-      // 浏览器可能拒绝，不影响播放
+      // ignore
     }
   }
 
@@ -116,7 +147,27 @@
     state.wakeLock = null;
   }
 
-  function playOneClip() {
+  function startAmbient() {
+    const soundType = getSoundType();
+    const ambientClips = soundType.ambient || [];
+    if (ambientClips.length === 0) {
+      return;
+    }
+
+    stopAmbient();
+    const audio = new Audio(pickRandom(ambientClips));
+    audio.loop = true;
+    audio.preload = "auto";
+    audio.volume = ambientVolume();
+    state.ambientAudio = audio;
+    audio.play().catch(() => {
+      if (state.ambientAudio === audio) {
+        state.ambientAudio = null;
+      }
+    });
+  }
+
+  function playOneBurst() {
     if (!state.playing) {
       return;
     }
@@ -127,25 +178,29 @@
     }
 
     const soundType = getSoundType();
-    if (state.activeAudios.size >= soundType.maxConcurrent) {
+    const bursts = soundType.bursts || [];
+    if (bursts.length === 0) {
       return;
     }
 
-    const audio = new Audio(pickClip(soundType));
-    audio.volume = state.volume;
+    if (state.burstAudios.size >= (soundType.maxConcurrent || 2)) {
+      return;
+    }
+
+    const audio = new Audio(pickRandom(bursts));
+    audio.volume = burstVolume();
     audio.preload = "auto";
-    state.activeAudios.add(audio);
+    state.burstAudios.add(audio);
 
     audio.onended = () => {
-      state.activeAudios.delete(audio);
+      state.burstAudios.delete(audio);
     };
-
     audio.onerror = () => {
-      state.activeAudios.delete(audio);
+      state.burstAudios.delete(audio);
     };
 
     audio.play().catch(() => {
-      state.activeAudios.delete(audio);
+      state.burstAudios.delete(audio);
     });
   }
 
@@ -159,12 +214,11 @@
       return;
     }
 
-    playOneClip();
+    playOneBurst();
 
-    // 放炮模式更密：有时一次排两发
     const soundType = getSoundType();
-    if (soundType.id === "firecrackers" && Math.random() > 0.45) {
-      window.setTimeout(() => playOneClip(), randomBetween(40, 160));
+    if (soundType.id === "firecrackers" && Math.random() > 0.4) {
+      window.setTimeout(() => playOneBurst(), randomBetween(40, 180));
     }
 
     const delay = randomBetween(soundType.minGapMs, soundType.maxGapMs);
@@ -180,6 +234,7 @@
     state.endsAt = Date.now() + state.durationMinutes * 60 * 1000;
     updateUi();
     requestWakeLock();
+    startAmbient();
     scheduleNextBurst();
 
     state.tickTimer = window.setInterval(() => {
@@ -213,6 +268,17 @@
     }
   }
 
+  function switchSoundType(soundTypeId) {
+    state.soundTypeId = soundTypeId;
+    updateUi();
+    if (!state.playing) {
+      return;
+    }
+    // 播放中切换：换氛围底，短音效下一拍自动用新池子
+    stopBursts();
+    startAmbient();
+  }
+
   function renderSoundTypes() {
     elements.soundTypes.innerHTML = "";
     config.soundTypes.forEach((soundType) => {
@@ -224,14 +290,7 @@
         <span class="choice-title">${soundType.name}</span>
         <span class="choice-desc">${soundType.description}</span>
       `;
-      button.addEventListener("click", () => {
-        state.soundTypeId = soundType.id;
-        updateUi();
-        if (state.playing) {
-          // 切换类型时清空当前片段，下一拍用新池子
-          stopAllAudio();
-        }
-      });
+      button.addEventListener("click", () => switchSoundType(soundType.id));
       elements.soundTypes.appendChild(button);
     });
   }
@@ -260,9 +319,7 @@
 
     elements.volume.addEventListener("input", () => {
       state.volume = Number(elements.volume.value);
-      state.activeAudios.forEach((audio) => {
-        audio.volume = state.volume;
-      });
+      applyVolumes();
       updateUi();
     });
 

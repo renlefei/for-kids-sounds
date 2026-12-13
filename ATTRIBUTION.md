@@ -14,35 +14,54 @@
 
 来源：[SSE Library: FIREWORKS](https://archive.org/details/SSE_Library_FIREWORKS)
 
-- `firecrackers-group.mp3`
-- `fireworks-large.mp3`
-- `fireworks-rockets.mp3`
-- `fireworks-whistling.mp3`
+- `firecrackers-group.mp3` / `fireworks-large.mp3` / `fireworks-rockets.mp3` / `fireworks-whistling.mp3`
 
 ### Mixkit 短音效
 
 来源：[Mixkit Fireworks](https://mixkit.co/free-sound-effects/fireworks/) · Mixkit License
 
-- `fireworks-clear.mp3` / `fireworks-echo.mp3` / `fireworks-multi.mp3`
-- `fireworks-pops.mp3` / `fireworks-several.mp3` / `fireworks-sparkle.mp3`
-- `fireworks-whistle.mp3` / `fireworks-whoosh.mp3` / `fireworks-whoosh-bangs.mp3`
+- `fireworks-*.mp3` 系列短音效
 
 ## 下雨
 
-- `ambient-rain.mp3`：由 Mixkit 雨声音效拼接并截取约 8 分钟  
-  来源：[Mixkit Rain](https://mixkit.co/free-sound-effects/rain/)
-- `rain-window.mp3` / `thunder-1.mp3` / `thunder-2.mp3` / `thunder-3.mp3` · Mixkit
+- `ambient-rain.mp3`：Mixkit 雨声拼接截取约 8 分钟  
+  [Mixkit Rain](https://mixkit.co/free-sound-effects/rain/)
+- `rain-window.mp3` / `thunder-*.mp3` · Mixkit
 
 ## 小火车
 
 - `ambient-steam-train.mp3`（截取约 8 分钟）  
-  [steam train audio 10 minutes](https://freesound.org/people/XYZsoundscapes/sounds/712569/) by XYZsoundscapes · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
-- `train-horn-1.mp3` / `train-horn-2.mp3` / `train-pass.mp3` / `train-whistle.mp3` / `train-crossing.mp3`  
-  来源：[Mixkit Train](https://mixkit.co/free-sound-effects/train/)
+  [steam train audio](https://freesound.org/people/XYZsoundscapes/sounds/712569/) by XYZsoundscapes · CC0
+- `train-*.mp3` · [Mixkit Train](https://mixkit.co/free-sound-effects/train/)
 
 ## 小猫小狗
 
-来源：[Mixkit Dog](https://mixkit.co/free-sound-effects/dog/) · [Mixkit Cat](https://mixkit.co/free-sound-effects/cat/)
+- `dog-*.mp3` · [Mixkit Dog](https://mixkit.co/free-sound-effects/dog/)
+- `cat-*.mp3` · [Mixkit Cat](https://mixkit.co/free-sound-effects/cat/)
 
-- `dog-1.mp3` … `dog-6.mp3`
-- `cat-1.mp3` … `cat-6.mp3`
+## 大海
+
+- `ambient-ocean.mp3`：Mixkit 海浪拼接截取约 8 分钟  
+  [Mixkit Ocean](https://mixkit.co/free-sound-effects/ocean/) / [Sea](https://mixkit.co/free-sound-effects/sea/)
+- `ocean-*.mp3` · Mixkit
+
+## 恐龙
+
+- `dino-*.mp3` / `monster-*.mp3` · [Mixkit Roar](https://mixkit.co/free-sound-effects/roar/)
+
+## 篝火
+
+- `ambient-campfire.mp3`：Mixkit 篝火/风声拼接截取约 8 分钟
+- `campfire-*.mp3` / `fire-crackle-*.mp3` / `wind-soft*.mp3`  
+  [Mixkit Campfire](https://mixkit.co/free-sound-effects/campfire/) / [Fire](https://mixkit.co/free-sound-effects/fire/) / [Wind](https://mixkit.co/free-sound-effects/wind/)
+
+## 汽车飞机
+
+- `car-*.mp3` / `plane-*.mp3` / `ambulance-*.mp3` / `siren-*.mp3`  
+  [Mixkit Car](https://mixkit.co/free-sound-effects/car/) / [Airplane](https://mixkit.co/free-sound-effects/airplane/) / [Ambulance](https://mixkit.co/free-sound-effects/ambulance/)
+
+## 小鼓点
+
+- `drum-*.mp3` · [Mixkit Drums](https://mixkit.co/free-sound-effects/drums/)
+
+说明：未收录受版权限制较大的儿歌旋律；节奏类用免费鼓点代替。

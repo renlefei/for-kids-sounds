@@ -272,14 +272,27 @@
   }
 
   function switchSoundType(soundTypeId) {
-    state.soundTypeId = soundTypeId;
-    updateUi();
-    if (!state.playing) {
+    if (soundTypeId === state.soundTypeId) {
       return;
     }
-    // 播放中切换：换氛围底，短音效下一拍自动用新池子
-    stopBursts();
+
+    state.soundTypeId = soundTypeId;
+
+    if (!state.playing) {
+      updateUi();
+      return;
+    }
+
+    // 播放中切换：换主题并重新开始倒计时
+    if (state.scheduleTimer) {
+      clearTimeout(state.scheduleTimer);
+      state.scheduleTimer = null;
+    }
+    stopAllAudio();
+    state.endsAt = Date.now() + state.durationMinutes * 60 * 1000;
     startAmbient();
+    scheduleNextBurst();
+    updateUi();
   }
 
   function renderSoundTypes() {

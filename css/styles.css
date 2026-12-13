@@ -102,6 +102,12 @@ body {
   }
 }
 
+@media (min-width: 760px) {
+  .choice-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .choice-card,
 .chip,
 .play-button {

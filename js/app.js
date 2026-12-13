@@ -220,6 +220,9 @@
     if (soundType.id === "firecrackers" && Math.random() > 0.4) {
       window.setTimeout(() => playOneBurst(), randomBetween(40, 180));
     }
+    if (soundType.id === "pets" && Math.random() > 0.55) {
+      window.setTimeout(() => playOneBurst(), randomBetween(120, 450));
+    }
 
     const delay = randomBetween(soundType.minGapMs, soundType.maxGapMs);
     state.scheduleTimer = window.setTimeout(scheduleNextBurst, delay);

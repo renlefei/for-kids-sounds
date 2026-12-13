@@ -1,8 +1,7 @@
 /**
  * 音效配置。
- * - ambient: 长现场录音，循环打底（听感更丰满）
+ * - ambient: 长氛围循环打底
  * - bursts: 短音效随机叠加
- * 后期可加新类型，或接「上传本地音频」。
  */
 window.KIDS_SOUNDS = {
   siteName: "放烟花小站",
@@ -65,6 +64,66 @@ window.KIDS_SOUNDS = {
       minGapMs: 120,
       maxGapMs: 520,
       maxConcurrent: 3,
+    },
+    {
+      id: "rain",
+      name: "下雨",
+      description: "淅沥雨声打底，偶尔远处打雷，安静也好听。",
+      ambient: ["assets/sounds/ambient-rain.mp3"],
+      ambientGain: 0.85,
+      bursts: [
+        "assets/sounds/thunder-1.mp3",
+        "assets/sounds/thunder-2.mp3",
+        "assets/sounds/thunder-3.mp3",
+        "assets/sounds/rain-window.mp3",
+      ],
+      burstGain: 0.7,
+      minGapMs: 4000,
+      maxGapMs: 12000,
+      maxConcurrent: 1,
+    },
+    {
+      id: "train",
+      name: "小火车",
+      description: "蒸汽火车在跑，汽笛和过道口会偶尔响起。",
+      ambient: ["assets/sounds/ambient-steam-train.mp3"],
+      ambientGain: 0.8,
+      bursts: [
+        "assets/sounds/train-horn-1.mp3",
+        "assets/sounds/train-horn-2.mp3",
+        "assets/sounds/train-whistle.mp3",
+        "assets/sounds/train-pass.mp3",
+        "assets/sounds/train-crossing.mp3",
+      ],
+      burstGain: 0.9,
+      minGapMs: 2500,
+      maxGapMs: 8000,
+      maxConcurrent: 1,
+    },
+    {
+      id: "pets",
+      name: "小猫小狗",
+      description: "喵呜汪汪轮着来，像一群小动物在打招呼。",
+      ambient: [],
+      ambientGain: 0,
+      bursts: [
+        "assets/sounds/cat-1.mp3",
+        "assets/sounds/cat-2.mp3",
+        "assets/sounds/cat-3.mp3",
+        "assets/sounds/cat-4.mp3",
+        "assets/sounds/cat-5.mp3",
+        "assets/sounds/cat-6.mp3",
+        "assets/sounds/dog-1.mp3",
+        "assets/sounds/dog-2.mp3",
+        "assets/sounds/dog-3.mp3",
+        "assets/sounds/dog-4.mp3",
+        "assets/sounds/dog-5.mp3",
+        "assets/sounds/dog-6.mp3",
+      ],
+      burstGain: 1,
+      minGapMs: 700,
+      maxGapMs: 2200,
+      maxConcurrent: 2,
     },
   ],
 };

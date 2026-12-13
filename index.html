@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="给小朋友连续播放烟花和放炮声音的小站。" />
+    <title>放烟花小站</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&family=ZCOOL+KuaiLe&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="spark-layer" aria-hidden="true"></div>
+
+    <main class="page">
+      <header class="hero">
+        <h1 id="site-name">放烟花小站</h1>
+        <p id="tagline">选好声音和时长，一直放到你按停止。</p>
+      </header>
+
+      <section class="panel" aria-labelledby="sound-heading">
+        <h2 id="sound-heading">声音</h2>
+        <div class="choice-grid" id="sound-types"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="duration-heading">
+        <h2 id="duration-heading">播放多久</h2>
+        <div class="chip-row" id="durations"></div>
+      </section>
+
+      <section class="panel player" aria-labelledby="player-heading">
+        <h2 id="player-heading" class="visually-hidden">播放控制</h2>
+        <div class="timer" id="timer" aria-live="polite">05:00</div>
+        <p class="status" id="status">准备好了，点开始即可。</p>
+        <button class="play-button" id="play-button" type="button" aria-pressed="false">
+          开始播放
+        </button>
+        <div class="volume-row">
+          <label for="volume">音量</label>
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="0.85" />
+          <span id="volume-value">85%</span>
+        </div>
+      </section>
+
+      <p class="hint">
+        建议用手机或平板打开，需要时连蓝牙音箱。播放时尽量别锁屏；若系统休眠后声音停了，点一下屏幕再按开始即可。
+      </p>
+      <p class="footer-note">
+        音效素材来自 Mixkit 免费音效库，可个人使用。后续可继续加更多声音，或支持本地上传。
+      </p>
+    </main>
+
+    <style>
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+
+    <script src="js/sounds.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      window.KidsSoundsApp.mount();
+    </script>
+  </body>
+</html>
